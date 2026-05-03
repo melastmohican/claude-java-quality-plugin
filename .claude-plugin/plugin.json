@@ -1,20 +1,19 @@
 {
   "name": "java-quality",
   "version": "1.0.0",
-  "description": "Enterprise-grade Java static analysis (Checkstyle, PMD, Spotbugs, Error Prone) directly in Claude Code.",
+  "description": "Enterprise-grade Java static analysis (Checkstyle, PMD, Spotbugs) directly in Claude Code.",
   "author": {
-    "name": "Antigravity",
-    "url": "https://github.com/your-username"
+    "name": "Mariusz Jurgielewicz",
+    "url": "https://github.com/melastmohican"
   },
-  "homepage": "https://github.com/your-username/claude-java-quality-plugin",
-  "repository": "https://github.com/your-username/claude-java-quality-plugin",
+  "homepage": "https://github.com/melastmohican/claude-java-quality-plugin",
+  "repository": "https://github.com/melastmohican/claude-java-quality-plugin",
   "license": "MIT",
   "keywords": [
     "java",
     "checkstyle",
     "pmd",
     "spotbugs",
-    "error-prone",
     "static-analysis",
     "mcp"
   ],

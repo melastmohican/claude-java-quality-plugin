@@ -17,42 +17,49 @@ This plugin exposes three powerful Java quality tools:
 
 ## Installation
 
-### From Marketplace (Recommended)
+### Option 1: Marketplace (Recommended - Full Experience)
 
-To install this plugin directly via the Claude Code marketplace mechanism:
+To get the full experience, including specialized **Skills** (Advisors) and **Agents** (Reviewers), install via the Claude Code marketplace mechanism:
 
 1. Add the marketplace:
    ```bash
-   /plugin marketplace add your-username/claude-java-quality-plugin
+   /plugin marketplace add melastmohican/claude-java-quality-plugin
    ```
 2. Install the plugin:
    ```bash
    /plugin install java-quality@java-quality-plugins
    ```
 
-Claude Code will automatically clone the repository, run the `install.sh` script to build the project, and register the MCP tools.
+Claude Code will automatically clone the repository, run the `install.sh` script to build the project, and register the MCP tools, skills, and agents.
 
-### Manual Build & Installation
+---
 
-If you prefer to build it manually:
+### Option 2: Local Development Installation (Full Experience)
 
-This will generate an executable JAR file located at:
-`target/claude-java-quality-plugin-1.0.0-SNAPSHOT-jar-with-dependencies.jar`
+If you are developing this plugin or want to install it from your local source code while still getting the full Skills and Agents experience:
 
-## Installing in Claude Code
+1. **Add the local directory as a marketplace**:
+   You can use a relative path (if you are in the plugin folder) or a full absolute path:
+   ```bash
+   # Relative path
+   /plugin marketplace add ./
 
-To install the MCP server into your local Claude Code environment, use the `claude mcp add` command and point it to the built JAR file.
+   # OR Absolute path
+   /plugin marketplace add /absolute/path/to/claude-java-quality-plugin
+   ```
+2. **Install the plugin**:
+   ```bash
+   /plugin install java-quality@java-quality-plugins
+   ```
 
-```bash
-claude mcp add java-quality -- java -jar /absolute/path/to/claude-java-quality-plugin/target/claude-java-quality-plugin-1.0.0-SNAPSHOT-jar-with-dependencies.jar
-```
+This method is recommended for local testing because it correctly registers all components in the `.claude-plugin/` directory, including the specialized advisor skills and reviewer agents.
 
-*(Ensure you replace `/absolute/path/to/...` with the actual absolute path on your filesystem).*
+---
 
-## Installing in Claude Desktop
+## Additional Integration Options
 
-If you also wish to use this with Claude Desktop, add the following to your `claude_desktop_config.json`:
-
+### Claude Desktop
+Add the following to your `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
@@ -67,10 +74,8 @@ If you also wish to use this with Claude Desktop, add the following to your `cla
 }
 ```
 
-## Installing in OpenCode
-
-If you are using [OpenCode](https://opencode.ai), add the following to your `opencode.json` configuration file (usually located at `~/.config/opencode/opencode.json`):
-
+### OpenCode
+Add the following to your `opencode.json` configuration file:
 ```json
 {
   "mcp": {
@@ -89,18 +94,17 @@ If you are using [OpenCode](https://opencode.ai), add the following to your `ope
 
 ## Usage in Claude Code
 
-Once the plugin is installed, you can use the following prompts to analyze your code:
+### Specialized Skills & Agents (Plugin Only)
+If you installed via the Marketplace (Option 1), you have access to:
+- **Skills**: `/java-quality:checkstyle-advisor`, `/java-quality:pmd-advisor`, `/java-quality:spotbugs-advisor`.
+- **Agents**: Use `@java-quality-reviewer` for an autonomous review.
+- **Reporting**: Use `/java-quality:java-quality-report` for a full cross-tool summary.
 
-### 1. Check Style (Checkstyle)
-> "Run checkstyle on src/main/java/com/example/MyFile.java"
-
-### 2. Static Analysis & Security (PMD)
-> "Analyze src/main/java/com/example/MyFile.java using PMD"
-> "Check for security issues in the current project"
-
-### 3. Deep Bug Detection (SpotBugs)
-SpotBugs operates on **compiled bytecode**. You must compile your project before running it:
-> "Run mvn compile then run spotbugs on target/classes"
+### Raw Tool Usage
+You can also call the tools directly:
+- **Checkstyle**: "Run checkstyle on src/main/java/com/example/MyFile.java"
+- **PMD**: "Analyze src/main/java/com/example/MyFile.java using PMD"
+- **SpotBugs**: "Run mvn compile then run spotbugs on target/classes"
 
 ## How It Works
 The plugin runs the native CLIs of Checkstyle, PMD, and Spotbugs internally by spawning a local JVM sub-process using the provided fat jar's classpath. This means you do not need to manually install these CLI tools on your system—they are bundled automatically via Maven!
