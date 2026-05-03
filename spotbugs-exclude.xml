@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Exclude intentionally bad code in test fixtures from failing the build -->
+    <Match>
+        <Class name="~.*BadCodeSample.*" />
+    </Match>
+    <Match>
+        <Source name="~.*BadCodeSample\.java" />
+    </Match>
+
+    <!-- Exclude inherent risks for command execution and file access in the executor -->
+    <Match>
+        <Class name="com.example.mcp.QualityToolsExecutor" />
+        <Bug pattern="COMMAND_INJECTION,PATH_TRAVERSAL_IN" />
+    </Match>
+
+    <!-- McpServerMain also triggers these due to tool handling -->
+    <Match>
+        <Class name="com.example.mcp.McpServerMain" />
+        <Bug pattern="COMMAND_INJECTION,PATH_TRAVERSAL_IN" />
+    </Match>
+</FindBugsFilter>

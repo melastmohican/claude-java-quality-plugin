@@ -1,0 +1,29 @@
+{
+  "name": "java-quality-plugins",
+  "description": "Premium Java quality tools for Claude Code.",
+  "owner": {
+    "name": "your-username",
+    "url": "https://github.com/your-username"
+  },
+  "plugins": [
+    {
+      "name": "java-quality",
+      "description": "Run Checkstyle, PMD, Spotbugs, and Error Prone directly from Claude Code. Bundles all tools for zero-configuration setup.",
+      "version": "1.0.0",
+      "source": {
+        "type": "github",
+        "repo": "your-username/claude-java-quality-plugin",
+        "directory": "."
+      },
+      "homepage": "https://github.com/your-username/claude-java-quality-plugin",
+      "keywords": [
+        "java",
+        "checkstyle",
+        "pmd",
+        "spotbugs",
+        "error-prone",
+        "static-analysis"
+      ]
+    }
+  ]
+}

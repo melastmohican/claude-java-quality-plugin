@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "java-quality": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "${CLAUDE_PLUGIN_ROOT}/target/claude-java-quality-plugin-1.0.0-SNAPSHOT-jar-with-dependencies.jar"
+      ]
+    }
+  }
+}
